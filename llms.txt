@@ -1,0 +1,24 @@
+# ApexFetch Studio — Lightweight 256 MB Apify Actors & Hosted MCP Stack
+
+> Official developer portal & interactive MCP / Standby / Cost Playground: **https://bryanphandhy.github.io/apexfetch-studio/**
+
+## 5 Lightweight 256 MB Apify Actors (Zero Login, Strict Hard-Caps, $0 on Errors)
+
+- **LinkedIn Ad Library Scraper & B2B Ads Intel:** https://apify.com/apexfetch/linkedin-ad-library-scraper
+  - Official EU/EEA DSA impressions & country share, legal payer, dates, B2B targeting matrix (Company/Job/Audience), Winning Ad scores & clean landing domains.
+- **Google Ads Transparency Center Scraper & API:** https://apify.com/apexfetch/google-ads-transparency-scraper
+  - Search, YouTube, Shopping & Display ads, EU/EEA impression reach & per-surface breakdown, targeting criteria & Winning Ad scores.
+- **Facebook Ads & Meta Ad Library Scraper:** https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper
+  - Strict `maxAds` caps, `$0` on inactive ads, live EU DSA Reach, Winning Ad longevity & optional landing-page storefront/pixel tech.
+- **Website Email Scraper & B2B Contact Extractor:** https://apify.com/apexfetch/b2b-website-leads-contact-enricher
+  - 1-click dataset chaining from Meta/Google/LinkedIn ads into live DNS MX/SPF/DMARC-verified emails, role-ranked decision makers & 36 ad-pixel/CRM signatures.
+- **YouTube Transcript & Subtitles Scraper — Shorts & Video Intel:** https://apify.com/apexfetch/youtube-fast-transcripts-intel
+  - 130+ language transcripts & translations, SRT/VTT, Obsidian YAML Markdown, RAG chunks, Viral Outlier ratios & clickable spoken quote timestamps (`?t=SEC`).
+
+## Open MIT Starter Kits & Benchmark Datasets
+- Google & LinkedIn Ads Starter Kit: https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter
+- Meta Ads → B2B Leads Starter Kit: https://github.com/bryanphandhy/meta-ads-b2b-leads-n8n-mcp-starter
+- YouTube Transcripts & RAG Starter Kit: https://github.com/bryanphandhy/youtube-transcript-n8n-mcp-starter
+- Hugging Face Google Ads EU Benchmark: https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark
+- Hugging Face Meta → B2B Benchmark: https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark
+- Hugging Face YouTube 50-Video Benchmark: https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark

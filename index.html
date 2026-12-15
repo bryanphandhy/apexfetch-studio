@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexFetch Studio — Lightweight 256 MB Apify Actors for Ad Intel, B2B Leads &amp; YouTube Transcripts</title>
+  <meta name="description" content="5 lightweight 256 MB Apify Actors with Hosted MCP &amp; Standby HTTP: LinkedIn Ad Library, Google Ads Transparency, Meta Ad Library EU DSA Reach, MX-Verified B2B Website Leads &amp; YouTube Transcripts. $0 on errors." />
+  <link rel="canonical" href="https://bryanphandhy.github.io/apexfetch-studio/" />
+  <meta property="og:title" content="ApexFetch Studio — 256 MB Ad Intelligence, B2B Leads &amp; YouTube MCP Stack" />
+  <meta property="og:description" content="Build Claude/Cursor MCP &amp; n8n pipelines across Meta, Google &amp; LinkedIn Ad Libraries + MX-Verified B2B Leads &amp; YouTube Transcripts in 256 MB containers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bryanphandhy.github.io/apexfetch-studio/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ApexFetch Studio — Apify Actor & Hosted MCP Suite",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://apify.com/apexfetch",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "$5/month free Apify tier + Pay-Per-Event pricing with $0 charge on errors or filtered results"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070a10;
+      --surface: #0d1320;
+      --surface2: #121a2b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(34,211,238,0.10), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(129,140,248,0.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .badge { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    nav a:hover { color: var(--cyan); }
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; background: linear-gradient(135deg, #ffffff 30%, #22d3ee 75%, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.94rem; transition: transform 0.15s, border-color 0.15s; cursor: pointer; border: 1px solid var(--border); }
+    .btn-primary { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border: none; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-1px); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 36px 0 48px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; text-align: center; }
+    .stat strong { display: block; font-size: 1.6rem; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+    h2 { font-size: 1.55rem; margin: 44px 0 16px; letter-spacing: -0.02em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .card { background: linear-gradient(180deg, var(--surface), var(--surface2)); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .card-head { display: flex; align-items: center; gap: 14px; }
+    .card-head img { width: 52px; height: 52px; border-radius: 12px; border: 1px solid var(--border); object-fit: cover; }
+    .card h3 { font-size: 1.05rem; line-height: 1.3; }
+    .price-pill { display: inline-block; font-size: 0.78rem; color: var(--emerald); background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.28); padding: 2px 9px; border-radius: 999px; width: fit-content; }
+    .card p { color: var(--muted); font-size: 0.9rem; flex-grow: 1; }
+    .card-meta { font-size: 0.8rem; color: #cbd5e1; background: rgba(15,23,42,0.7); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); }
+    .card-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-links a { font-size: 0.84rem; color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-top: 16px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .checks label { display: inline-flex; align-items: center; gap: 8px; background: var(--surface2); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; }
+    pre { background: #05080f; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 0.84rem; color: #a5f3fc; line-height: 1.5; }
+    .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: end; margin-bottom: 18px; }
+    .calc-row label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    select, input[type="number"] { width: 100%; background: #05080f; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+    .calc-out { display: flex; gap: 16px; flex-wrap: wrap; }
+    .calc-box { flex: 1; min-width: 190px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .calc-box strong { display: block; font-size: 1.45rem; color: var(--emerald); }
+    .calc-box.legacy strong { color: #f87171; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>⚡ ApexFetch Studio</span>
+        <span class="badge">5 Actors · 256 MB Stack</span>
+      </div>
+      <nav>
+        <a href="#actors">Actors</a>
+        <a href="#mcp-builder">MCP Builder</a>
+        <a href="#calculator">Cost Calculator</a>
+        <a href="#datasets">Open Datasets</a>
+        <a href="https://apify.com/apexfetch" target="_blank" rel="noopener">Apify Store ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>The Unified 256 MB Paid Ads, B2B Leads &amp; YouTube Intel Stack</h1>
+      <p>Zero-login, strictly hard-capped Apify Actors with live EU/EEA DSA transparency reach, Winning Ad longevity scoring, MX-verified B2B contact chaining, Standby HTTP Markdown, and 1-paste Claude/Cursor MCP.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apify.com/apexfetch" target="_blank" rel="noopener">Explore All 5 Actors on Apify Store ↗</a>
+        <a class="btn btn-secondary" href="#mcp-builder">Build Claude / Cursor MCP Config</a>
+        <a class="btn btn-secondary" href="https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter" target="_blank" rel="noopener">MIT n8n &amp; Python Starter Kits</a>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><strong>256 MB</strong><span>Ultra-lightweight container footprint</span></div>
+      <div class="stat"><strong>$0</strong><span>Charged on failed, inactive, or filtered items</span></div>
+      <div class="stat"><strong>21 Pages</strong><span>5 Actors + 16 Pre-Configured Store Tasks</span></div>
+      <div class="stat"><strong>$5 / mo Free</strong><span>Built-in Apify Free Tier to test live</span></div>
+    </section>
+
+    <h2 id="actors">Production 256 MB Apify Actors</h2>
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-YfN3ILrOmAggt0v1R-0XjeskeH8i-actor5_linkedin_ads.png" alt="LinkedIn Ad Library Scraper logo" />
+          <div>
+            <h3>LinkedIn Ad Library Scraper &amp; B2B Ads Intel</h3>
+            <span class="price-pill">$1.20/1K base · $2.00/1K EU + Targeting</span>
+          </div>
+        </div>
+        <p>Extract B2B LinkedIn ads without login: official EU/EEA DSA impressions &amp; country share, legal payer, exact run dates, full Company/Job/Audience targeting matrix, Winning Ad scores &amp; clean unwrapped landing domains.</p>
+        <div class="card-meta">Cloud Benchmark: 67 MB peak RAM · 4.5s hydrated EU + Targeting · 25 ads in 8.1s</div>
+        <div class="card-links">
+          <a href="https://apify.com/apexfetch/linkedin-ad-library-scraper" target="_blank" rel="noopener">Try on Apify Store ↗</a>
+          <a href="https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter" target="_blank" rel="noopener">n8n / Python Kit</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-7iltAVP3Nxi3WFa21-lJgvn0fSFv-actor4_google_ads.png" alt="Google Ads Transparency Center Scraper logo" />
+          <div>
+            <h3>Google Ads Transparency Center Scraper &amp; API</h3>
+            <span class="price-pill">$1.50 → $1.00/1K · Optional EU Reach</span>
+          </div>
+        </div>
+        <p>Scrape active Google Search, YouTube, Shopping &amp; Display ads with official EU/EEA impression bounds, per-surface breakdown, targeting signals, Winning Ad longevity scores &amp; incremental daily monitoring.</p>
+        <div class="card-meta">Cloud Benchmark: 50 live EU ads (2.16M reach, 48 Evergreen Winners up to 1,877d) in 9.8s</div>
+        <div class="card-links">
+          <a href="https://apify.com/apexfetch/google-ads-transparency-scraper" target="_blank" rel="noopener">Try on Apify Store ↗</a>
+          <a href="https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark" target="_blank" rel="noopener">50-Ad HF Dataset</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-ZjDVb8cvn9SX3CHcu-VuYRW4G8Ul-actor2_meta_ads.png" alt="Meta Ad Library Scraper logo" />
+          <div>
+            <h3>Facebook Ads &amp; Meta Ad Library Scraper</h3>
+            <span class="price-pill">$0.60 → $0.42/1K · EU Reach $0 Add-on</span>
+          </div>
+        </div>
+        <p>Strict maxAds hard-caps, $0 on inactive/filtered ads, 100% live EU DSA Reach &amp; demographics, Winning Ad longevity scoring, unwrapped landing URLs &amp; optional Shopify/pixel landing-page tech enrichment.</p>
+        <div class="card-meta">Cloud Benchmark: 45 active EU ads · 60.3M reach (100% populated) · 82.5 MB RAM</div>
+        <div class="card-links">
+          <a href="https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper" target="_blank" rel="noopener">Try on Apify Store ↗</a>
+          <a href="https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark" target="_blank" rel="noopener">60M Reach Dataset</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-co6odmD5CTgnovU5m-9gFGh7SXIi-actor3_b2b_email.png" alt="B2B Website Leads Enricher logo" />
+          <div>
+            <h3>Website Email Scraper &amp; B2B Contact Extractor</h3>
+            <span class="price-pill">$2.50 → $1.75/1K · Pay-per-Verified-Email</span>
+          </div>
+        </div>
+        <p>1-click chain directly from Meta, Google, or LinkedIn ad datasets into role-ranked emails, live async DNS MX/SPF/DMARC deliverability verification, mail provider detection &amp; 36 strict script-only ad-pixel/CRM tags.</p>
+        <div class="card-meta">Cloud Benchmark: 8 advertiser domains enriched in 9.8s at 77.3 MB peak RAM</div>
+        <div class="card-links">
+          <a href="https://apify.com/apexfetch/b2b-website-leads-contact-enricher" target="_blank" rel="noopener">Try on Apify Store ↗</a>
+          <a href="https://github.com/bryanphandhy/meta-ads-b2b-leads-n8n-mcp-starter" target="_blank" rel="noopener">Meta→B2B Starter Kit</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/xsn96UgvWXEabNl0M-actor-RWTMNgURMzuIdquui-cfd6ynFkBE-actor1_youtube_intel.png" alt="YouTube Transcript Scraper logo" />
+          <div>
+            <h3>YouTube Transcript &amp; Subtitles Scraper — Video Intel</h3>
+            <span class="price-pill">$2.00 → $1.40/1K · All-Inclusive</span>
+          </div>
+        </div>
+        <p>130+ language transcripts &amp; translations, SRT/VTT subtitles, Obsidian YAML Markdown, sentence-aware RAG chunks, Viral Outlier ratios, exact likes &amp; clickable spoken quote search (?t=SEC) for videos and Shorts.</p>
+        <div class="card-meta">Cloud Benchmark: 50 videos + 416 quote timestamps in 21.3s (98.9 MB RAM)</div>
+        <div class="card-links">
+          <a href="https://apify.com/apexfetch/youtube-fast-transcripts-intel" target="_blank" rel="noopener">Try on Apify Store ↗</a>
+          <a href="https://github.com/bryanphandhy/youtube-transcript-n8n-mcp-starter" target="_blank" rel="noopener">YouTube MCP Kit</a>
+        </div>
+      </article>
+    </section>
+
+    <h2 id="mcp-builder">Interactive Claude Desktop / Cursor Hosted MCP Builder</h2>
+    <section class="panel">
+      <div class="checks" id="mcpChecks">
+        <label><input type="checkbox" value="apexfetch/linkedin-ad-library-scraper" checked /> LinkedIn Ad Library</label>
+        <label><input type="checkbox" value="apexfetch/google-ads-transparency-scraper" checked /> Google Ads Transparency</label>
+        <label><input type="checkbox" value="apexfetch/meta-ad-library-winning-ads-scraper" checked /> Meta Ad Library</label>
+        <label><input type="checkbox" value="apexfetch/b2b-website-leads-contact-enricher" checked /> B2B Website Leads</label>
+        <label><input type="checkbox" value="apexfetch/youtube-fast-transcripts-intel" /> YouTube Transcripts</label>
+      </div>
+      <pre id="mcpOutput"></pre>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="copyMcp()">Copy mcp.json</button>
+        <span id="copyStatus" style="margin-left:10px;color:var(--emerald);font-size:0.86rem;"></span>
+      </div>
+    </section>
+
+    <h2 id="calculator">Transparent Cost Calculator (ApexFetch 256 MB vs Legacy Scrapers)</h2>
+    <section class="panel">
+      <div class="calc-row">
+        <div>
+          <label for="calcActor">Select Workflow</label>
+          <select id="calcActor" onchange="updateCalc()">
+            <option value="meta">Meta Ad Library + EU Reach ($0.60/1K vs $5.80/1K)</option>
+            <option value="google">Google Ads Transparency + EU Reach ($3.50/1K vs $8.00/1K)</option>
+            <option value="linkedin">LinkedIn Ad Library + B2B Targeting ($3.20/1K vs $7.00/1K)</option>
+            <option value="youtube">YouTube Transcripts + Shorts + RAG ($2.00/1K vs $5.00/1K)</option>
+          </select>
+        </div>
+        <div>
+          <label for="calcVol">Monthly Volume (Items)</label>
+          <input id="calcVol" type="number" min="100" step="500" value="10000" oninput="updateCalc()" />
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="calc-box"><span style="color:var(--muted);font-size:0.82rem;">ApexFetch Studio (Free Tier Rate)</span><strong id="outApex">$6.00</strong></div>
+        <div class="calc-box legacy"><span style="color:var(--muted);font-size:0.82rem;">Typical Legacy Browser Scraper</span><strong id="outLegacy">$58.00</strong></div>
+        <div class="calc-box"><span style="color:var(--muted);font-size:0.82rem;">Estimated Monthly Savings</span><strong id="outSave">$52.00 (90%)</strong></div>
+      </div>
+    </section>
+
+    <h2 id="datasets">Open MIT Benchmark Datasets &amp; Technical Articles</h2>
+    <section class="grid">
+      <div class="card">
+        <h3>Hugging Face Interactive Datasets (MIT)</h3>
+        <p>Inspect real cloud output rows with SQL search — zero login required.</p>
+        <div class="card-links" style="flex-direction:column;gap:6px;">
+          <a href="https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark" target="_blank" rel="noopener">• 50 EU Google Ads Transparency Benchmark ↗</a>
+          <a href="https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark" target="_blank" rel="noopener">• 60.3M Reach Meta Winning Ads → B2B Leads ↗</a>
+          <a href="https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark" target="_blank" rel="noopener">• 50 @Apify YouTube Videos &amp; Viral Outliers ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Open-Source MIT Starter Kits</h3>
+        <p>Copy-paste n8n weekly monitors, Claude/Cursor MCP servers &amp; Python chaining scripts.</p>
+        <div class="card-links" style="flex-direction:column;gap:6px;">
+          <a href="https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter" target="_blank" rel="noopener">• google-ads-transparency-n8n-mcp-starter ↗</a>
+          <a href="https://github.com/bryanphandhy/meta-ads-b2b-leads-n8n-mcp-starter" target="_blank" rel="noopener">• meta-ads-b2b-leads-n8n-mcp-starter ↗</a>
+          <a href="https://github.com/bryanphandhy/youtube-transcript-n8n-mcp-starter" target="_blank" rel="noopener">• youtube-transcript-n8n-mcp-starter ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 ApexFetch Studio · Built on Apify Cloud (256 MB Containers)</div>
+      <div>
+        <a href="https://apify.com/apexfetch" target="_blank" rel="noopener">Apify Profile</a> ·
+        <a href="llms.txt">llms.txt</a> ·
+        <a href="sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function renderMcp() {
+      const checked = Array.from(document.querySelectorAll('#mcpChecks input:checked')).map(i => i.value);
+      const actors = checked.length ? checked.join(',') : 'apexfetch/linkedin-ad-library-scraper';
+      const cfg = {
+        mcpServers: {
+          "apexfetch-studio": {
+            url: `https://mcp.apify.com/?actors=${actors}`,
+            headers: { Authorization: "Bearer YOUR_APIFY_TOKEN" }
+          }
+        }
+      };
+      document.getElementById('mcpOutput').textContent = JSON.stringify(cfg, null, 2);
+    }
+    document.getElementById('mcpChecks').addEventListener('change', renderMcp);
+    function copyMcp() {
+      navigator.clipboard.writeText(document.getElementById('mcpOutput').textContent);
+      document.getElementById('copyStatus').textContent = 'Copied to clipboard!';
+      setTimeout(() => document.getElementById('copyStatus').textContent = '', 2000);
+    }
+    const RATES = {
+      meta: [0.60, 5.80],
+      google: [3.50, 8.00],
+      linkedin: [3.20, 7.00],
+      youtube: [2.00, 5.00]
+    };
+    function updateCalc() {
+      const key = document.getElementById('calcActor').value;
+      const vol = Math.max(0, Number(document.getElementById('calcVol').value || 0));
+      const [aRate, lRate] = RATES[key];
+      const aCost = (vol / 1000) * aRate;
+      const lCost = (vol / 1000) * lRate;
+      const save = Math.max(0, lCost - aCost);
+      const pct = lCost > 0 ? Math.round((save / lCost) * 100) : 0;
+      document.getElementById('outApex').textContent = `$${aCost.toFixed(2)}`;
+      document.getElementById('outLegacy').textContent = `$${lCost.toFixed(2)}`;
+      document.getElementById('outSave').textContent = `$${save.toFixed(2)} (${pct}%)`;
+    }
+    renderMcp();
+    updateCalc();
+  </script>
+</body>
+</html>
