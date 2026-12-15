@@ -1,0 +1,85 @@
+{
+  "name": "ApexFetch — Instagram Reels Viral Hook & Script Library (Google Sheets)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger (or Weekly Schedule)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/apexfetch~instagram-reels-transcript-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://www.instagram.com/hubspot/reels/\",\n    \"https://www.instagram.com/nike/reels/\"\n  ],\n  \"maxReels\": 10,\n  \"modelQuality\": \"fast\",\n  \"includeTimestamps\": true,\n  \"includeHookIntel\": true,\n  \"includeSubtitles\": false,\n  \"skipSilentReels\": true\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "apify-reels-transcribe",
+      "name": "Extract Reels Transcripts & 3s Hooks (ApexFetch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.speechDetected }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-spoken",
+      "name": "Keep Spoken Script Reels Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f1", "name": "creator", "value": "={{ '@' + $json.username }}", "type": "string" },
+            { "id": "f2", "name": "shortcode", "value": "={{ $json.shortcode }}", "type": "string" },
+            { "id": "f3", "name": "url", "value": "={{ $json.url }}", "type": "string" },
+            { "id": "f4", "name": "hook_3s", "value": "={{ $json.hook3s }}", "type": "string" },
+            { "id": "f5", "name": "hook_5s", "value": "={{ $json.hook5s }}", "type": "string" },
+            { "id": "f6", "name": "closing_cta", "value": "={{ $json.closingCta }}", "type": "string" },
+            { "id": "f7", "name": "wpm", "value": "={{ $json.wordsPerMinute }}", "type": "number" },
+            { "id": "f8", "name": "likes", "value": "={{ $json.likeCount }}", "type": "number" },
+            { "id": "f9", "name": "transcript", "value": "={{ $json.transcriptText }}", "type": "string" }
+          ]
+        }
+      },
+      "id": "format-row",
+      "name": "Format Creative Brief Row (Ready for Sheets/Notion)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 280]
+    }
+  ],
+  "connections": {
+    "Manual Trigger (or Weekly Schedule)": {
+      "main": [[{ "node": "Extract Reels Transcripts & 3s Hooks (ApexFetch)", "type": "main", "index": 0 }]]
+    },
+    "Extract Reels Transcripts & 3s Hooks (ApexFetch)": {
+      "main": [[{ "node": "Keep Spoken Script Reels Only", "type": "main", "index": 0 }]]
+    },
+    "Keep Spoken Script Reels Only": {
+      "main": [[{ "node": "Format Creative Brief Row (Ready for Sheets/Notion)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
