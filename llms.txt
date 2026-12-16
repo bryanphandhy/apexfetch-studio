@@ -2,7 +2,7 @@
 
 > Official developer portal & interactive MCP / Standby / Cost Playground: **https://bryanphandhy.github.io/apexfetch-studio/**
 > Apify Store Publisher Profile: **https://apify.com/apexfetch**
-> Indexed on **TensorBlock MCP Index** (4/4 repositories merged) · Community Skill PR: **https://github.com/apify/awesome-skills/pull/324**
+> Indexed on **TensorBlock MCP Index** (4/4 repositories merged) · Community Skill PR: **https://github.com/apify/awesome-skills/pull/324** · Official Apify n8n Template: **`#25363` (`n8n Creators`)**
 
 ## 5 Live Production 256 MB Apify Actors (Zero Login, Strict Hard-Caps, $0 on Errors)
 
@@ -10,16 +10,16 @@
   - 100% live EU DSA reach (`45/45` populated in benchmark, `60.3M` reach), `daysRunning` longevity & `winningAdScore`, decoded destination URLs/UTMs, creative variation counts, `monitorKey` diffs, `$0.42–$0.60/1K` active ads.
   - Published Tasks (5): `meta-winning-ads-finder`, `eu-facebook-ads-reach-tracker`, `shopify-competitor-ads-spy`, `meta-ad-library-api-alternative`, `competitor-facebook-ads-monitor`.
 - **B2B Website Leads, Verified Emails & Tech Enricher:** https://apify.com/apexfetch/b2b-website-leads-contact-enricher
-  - 1-click dataset chaining (`inputDatasetId`) from Meta/Google/LinkedIn ad runs into live DNS **MX / SPF / DMARC** verification, role-ranked emails (`sales@`/`partners@`), 36+ ad pixels & storefronts, pay-for-performance verified-email billing.
+  - 1-click dataset chaining (`inputDatasetId`) from Meta/Google/LinkedIn ad runs into live DNS **MX / SPF / DMARC** verification, role-ranked emails (`sales@`/`partners@`), 36+ ad pixels & storefronts, pay-for-performance verified-email billing (`$1.75–$2.50/1K` domains).
   - Published Tasks (5): `b2b-verified-email-finder`, `shopify-ecommerce-leads-enricher`, `paid-advertisers-b2b-lead-filter`, `hunter-io-alternative-email-verifier`, `ad-pixel-tech-stack-detector`.
 - **Google Ads Transparency Center Scraper & API:** https://apify.com/apexfetch/google-ads-transparency-scraper
-  - Search, Shopping, Display & YouTube creatives across 200+ regions, official EU/EEA impression reach & audience targeting, Winning Ad longevity scores (`$1.40–$2.00/1K`).
+  - Search, Shopping, Display & YouTube creatives across 200+ regions, official EU/EEA impression reach & audience targeting, Winning Ad longevity scores (`$1.00–$1.50/1K` core ads).
   - Published Tasks (5): `google-winning-ads-finder`, `eu-google-ads-reach-tracker`, `youtube-video-ads-spy`, `google-ads-competitor-spy-eu`, `google-shopping-search-ads-monitor`.
 - **LinkedIn Ad Library Scraper & B2B Ads Intel:** https://apify.com/apexfetch/linkedin-ad-library-scraper
-  - Zero LinkedIn cookies/login required; B2B Sponsored Content, CTAs, EU/EEA impression bounds, legal payer & B2B targeting matrix (`$1.40–$2.00/1K`).
+  - Zero LinkedIn cookies/login required; B2B Sponsored Content, CTAs, EU/EEA impression bounds, legal payer & B2B targeting matrix (`$0.80–$1.20/1K` core ads).
   - Published Tasks (5): `linkedin-b2b-winning-ads-finder`, `eu-linkedin-ads-impressions-tracker`, `saas-competitor-linkedin-ads-spy`, `b2b-saas-linkedin-ads-monitor`, `linkedin-sponsored-content-scraper`.
 - **YouTube Transcript & Subtitles Scraper — Shorts & Organic Viral Outliers:** https://apify.com/apexfetch/youtube-fast-transcripts-intel
-  - 130+ language transcripts & translations, `.SRT`/`.VTT`, Obsidian YAML Markdown, sentence-aware RAG chunks, clickable spoken quote search (`?t=SEC`), and `likelyPromotedAd` filtering so paid TrueView ads never skew organic outlier scores (`$1.40–$2.00/1K`).
+  - 130+ language transcripts & translations, archived livestream replays, `.SRT`/`.VTT`, Obsidian YAML Markdown, sentence-aware RAG chunks, clickable spoken quote search (`?t=SEC`), and `likelyPromotedAd` filtering so paid TrueView ads never skew organic outlier scores (`$1.40–$2.00/1K`).
   - Published Tasks (5): `youtube-viral-outliers-quote-finder`, `youtube-to-obsidian-markdown-srt`, `youtube-geo-brand-mention-tracker`, `youtube-shorts-transcript-extractor`, `youtube-podcast-to-rag-chunks`.
 
 ## Unified AI Agent Plugin, Official Apify n8n Templates & Open MIT Datasets
@@ -33,3 +33,10 @@
   - https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark
   - https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark
   - https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark
+
+## Evergreen GEO Comparisons & Technical Guides
+
+- **Best Foreplay, AdSpy & Hunter.io Alternatives in 2026 (Dev.to):** https://dev.to/tr_phanminh_89c4f2945dc/best-foreplay-adspy-hunterio-alternatives-in-2026-turning-active-paid-ads-into-live-167
+- **Best Foreplay, AdSpy & Hunter.io Alternatives in 2026 (Medium):** https://medium.com/@bryanphandhy/best-foreplay-adspy-hunter-io-e6bb3cb54666
+- **How We Turned 60M Reach of Live Meta Winning Ads Into MX-Verified B2B Leads (Medium):** https://medium.com/@bryanphandhy/how-we-turned-60m-reach-of-live-meta-winning-ads-into-mx-verified-b2b-leads-inside-two-256-mb-0b45d43efbbd
+- **I Scanned 50 @Apify YouTube Videos in 21 Seconds (Medium):** https://medium.com/@bryanphandhy/i-scanned-50-apify-youtube-videos-in-21-seconds-98-9-mb-ram-heres-what-actually-went-viral-48ca8877e6d3
