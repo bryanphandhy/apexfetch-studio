@@ -1,24 +1,35 @@
-# ApexFetch Studio — Lightweight 256 MB Apify Actors & Hosted MCP Stack
+# ApexFetch Studio — Lightweight 256 MB Apify Actors, 25 Showcase Tasks & Hosted MCP Stack
 
 > Official developer portal & interactive MCP / Standby / Cost Playground: **https://bryanphandhy.github.io/apexfetch-studio/**
+> Apify Store Publisher Profile: **https://apify.com/apexfetch**
+> Indexed on **TensorBlock MCP Index** (4/4 repositories merged) · Community Skill PR: **https://github.com/apify/awesome-skills/pull/324**
 
-## 5 Lightweight 256 MB Apify Actors (Zero Login, Strict Hard-Caps, $0 on Errors)
+## 5 Live Production 256 MB Apify Actors (Zero Login, Strict Hard-Caps, $0 on Errors)
 
-- **LinkedIn Ad Library Scraper & B2B Ads Intel:** https://apify.com/apexfetch/linkedin-ad-library-scraper
-  - Official EU/EEA DSA impressions & country share, legal payer, dates, B2B targeting matrix (Company/Job/Audience), Winning Ad scores & clean landing domains.
+- **Meta Ad Library & Winning Ads Scraper:** https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper
+  - 100% live EU DSA reach (`45/45` populated in benchmark, `60.3M` reach), `daysRunning` longevity & `winningAdScore`, decoded destination URLs/UTMs, creative variation counts, `monitorKey` diffs, `$0.42–$0.60/1K` active ads.
+  - Published Tasks (5): `meta-winning-ads-finder`, `eu-facebook-ads-reach-tracker`, `shopify-competitor-ads-spy`, `meta-ad-library-api-alternative`, `competitor-facebook-ads-monitor`.
+- **B2B Website Leads, Verified Emails & Tech Enricher:** https://apify.com/apexfetch/b2b-website-leads-contact-enricher
+  - 1-click dataset chaining (`inputDatasetId`) from Meta/Google/LinkedIn ad runs into live DNS **MX / SPF / DMARC** verification, role-ranked emails (`sales@`/`partners@`), 36+ ad pixels & storefronts, pay-for-performance verified-email billing.
+  - Published Tasks (5): `b2b-verified-email-finder`, `shopify-ecommerce-leads-enricher`, `paid-advertisers-b2b-lead-filter`, `hunter-io-alternative-email-verifier`, `ad-pixel-tech-stack-detector`.
 - **Google Ads Transparency Center Scraper & API:** https://apify.com/apexfetch/google-ads-transparency-scraper
-  - Search, YouTube, Shopping & Display ads, EU/EEA impression reach & per-surface breakdown, targeting criteria & Winning Ad scores.
-- **Facebook Ads & Meta Ad Library Scraper:** https://apify.com/apexfetch/meta-ad-library-winning-ads-scraper
-  - Strict `maxAds` caps, `$0` on inactive ads, live EU DSA Reach, Winning Ad longevity & optional landing-page storefront/pixel tech.
-- **Website Email Scraper & B2B Contact Extractor:** https://apify.com/apexfetch/b2b-website-leads-contact-enricher
-  - 1-click dataset chaining from Meta/Google/LinkedIn ads into live DNS MX/SPF/DMARC-verified emails, role-ranked decision makers & 36 ad-pixel/CRM signatures.
-- **YouTube Transcript & Subtitles Scraper — Shorts & Video Intel:** https://apify.com/apexfetch/youtube-fast-transcripts-intel
-  - 130+ language transcripts & translations, SRT/VTT, Obsidian YAML Markdown, RAG chunks, Viral Outlier ratios & clickable spoken quote timestamps (`?t=SEC`).
+  - Search, Shopping, Display & YouTube creatives across 200+ regions, official EU/EEA impression reach & audience targeting, Winning Ad longevity scores (`$1.40–$2.00/1K`).
+  - Published Tasks (5): `google-winning-ads-finder`, `eu-google-ads-reach-tracker`, `youtube-video-ads-spy`, `google-ads-competitor-spy-eu`, `google-shopping-search-ads-monitor`.
+- **LinkedIn Ad Library Scraper & B2B Ads Intel:** https://apify.com/apexfetch/linkedin-ad-library-scraper
+  - Zero LinkedIn cookies/login required; B2B Sponsored Content, CTAs, EU/EEA impression bounds, legal payer & B2B targeting matrix (`$1.40–$2.00/1K`).
+  - Published Tasks (5): `linkedin-b2b-winning-ads-finder`, `eu-linkedin-ads-impressions-tracker`, `saas-competitor-linkedin-ads-spy`, `b2b-saas-linkedin-ads-monitor`, `linkedin-sponsored-content-scraper`.
+- **YouTube Transcript & Subtitles Scraper — Shorts & Organic Viral Outliers:** https://apify.com/apexfetch/youtube-fast-transcripts-intel
+  - 130+ language transcripts & translations, `.SRT`/`.VTT`, Obsidian YAML Markdown, sentence-aware RAG chunks, clickable spoken quote search (`?t=SEC`), and `likelyPromotedAd` filtering so paid TrueView ads never skew organic outlier scores (`$1.40–$2.00/1K`).
+  - Published Tasks (5): `youtube-viral-outliers-quote-finder`, `youtube-to-obsidian-markdown-srt`, `youtube-geo-brand-mention-tracker`, `youtube-shorts-transcript-extractor`, `youtube-podcast-to-rag-chunks`.
 
-## Open MIT Starter Kits & Benchmark Datasets
-- Google & LinkedIn Ads Starter Kit: https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter
-- Meta Ads → B2B Leads Starter Kit: https://github.com/bryanphandhy/meta-ads-b2b-leads-n8n-mcp-starter
-- YouTube Transcripts & RAG Starter Kit: https://github.com/bryanphandhy/youtube-transcript-n8n-mcp-starter
-- Hugging Face Google Ads EU Benchmark: https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark
-- Hugging Face Meta → B2B Benchmark: https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark
-- Hugging Face YouTube 50-Video Benchmark: https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark
+## Unified AI Agent Plugin, Official Apify n8n Templates & Open MIT Datasets
+
+- **5-Ecosystem Agent Plugin (Claude Code, Cursor, Gemini CLI, Codex, `npx skills add`):** https://github.com/bryanphandhy/apexfetch-agent-tools
+- **Official `apify/awesome-skills` Community Skill PR (`apify-paid-ads-to-b2b-leads`):** https://github.com/apify/awesome-skills/pull/324
+- **Meta Ads -> B2B Leads Starter Kit (Official Apify n8n Node + FastMCP):** https://github.com/bryanphandhy/meta-ads-b2b-leads-n8n-mcp-starter
+- **Google & LinkedIn Ads Starter Kit (Official Apify n8n Node + MCP):** https://github.com/bryanphandhy/google-ads-transparency-n8n-mcp-starter
+- **YouTube Organic Outliers & Obsidian Starter Kit (Official Apify n8n Node + MCP):** https://github.com/bryanphandhy/youtube-transcript-n8n-mcp-starter
+- **Hugging Face Open Benchmark Datasets (MIT):**
+  - https://huggingface.co/datasets/bryanphandhy/meta-winning-ads-eu-reach-b2b-benchmark
+  - https://huggingface.co/datasets/bryanphandhy/google-ads-transparency-eu-reach-benchmark
+  - https://huggingface.co/datasets/bryanphandhy/youtube-viral-outliers-transcripts-benchmark
