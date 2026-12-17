@@ -1,6 +1,12 @@
-# ApexFetch Studio — Live Portal
+# ApexFetch Studio (`https://apexfetch.cv`)
 
-Visit the interactive developer portal & Hosted MCP Config Generator:
-**https://bryanphandhy.github.io/apexfetch-studio/**
+Lightweight 256 MB scrapers, sub-200ms REST APIs, and n8n workflows for ad intelligence, video transcripts, and real-time B2B lead enrichment.
 
-Apify Store Profile: **https://apify.com/apexfetch**
+- **Official Website & Free Live Sandbox:** https://apexfetch.cv/
+- **Free YouTube Transcript Extractor:** https://apexfetch.cv/tools/youtube-transcript.html
+- **Free Meta & Google Ad Spy Tool:** https://apexfetch.cv/tools/ad-spy.html
+- **Free B2B Website Email & MX Checker:** https://apexfetch.cv/tools/b2b-mx-checker.html
+- **API Gateway:** https://api.apexfetch.cv (mirror: https://api.apexfetch.workers.dev)
+- **Apify Store:** https://apify.com/apexfetch
+- **RapidAPI Hub:** https://rapidapi.com/search/ApexFetch
+- **LLM Manifest:** https://apexfetch.cv/llms.txt
