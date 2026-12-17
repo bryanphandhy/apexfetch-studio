@@ -8,5 +8,5 @@ Lightweight 256 MB scrapers, sub-200ms REST APIs, and n8n workflows for ad intel
 - **Free B2B Website Email & MX Checker:** https://apexfetch.cv/tools/b2b-mx-checker.html
 - **API Gateway:** https://api.apexfetch.cv (mirror: https://api.apexfetch.workers.dev)
 - **Apify Store:** https://apify.com/apexfetch
-- **RapidAPI Hub:** https://rapidapi.com/search/ApexFetch
+- **RapidAPI Hub (All 7 APIs):** https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance
 - **LLM Manifest:** https://apexfetch.cv/llms.txt
