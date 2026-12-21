@@ -1,0 +1,294 @@
+{
+  "name": "ApexFetch Pro: Meta Ad Spend to Google Ads Gap, AEO/Klaviyo Audit & MX-Verified B2B Lead Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## ApexFetch Pro Agency Lead Intelligence Pipeline (v2.0)\n\n**What this workflow does automatically every Monday morning:**\n1. Pulls active high-reach Meta Ad Library advertisers (EU DSA reach + ad longevity).\n2. Filters for proven spenders (`daysRunning >= 30`) and deduplicates by root domain.\n3. Fans out across **3 parallel live intelligence checks**:\n   - **Branch A:** Google Ads Transparency cross-check (detects single-channel Meta concentration / 0 Google Ads).\n   - **Branch B:** Storefront AEO (`/llms.txt`, AI bot rules) & Shopify/Klaviyo stack gap audit.\n   - **Branch C:** Public website email extraction + live DNS MX/SPF/DMARC deliverability verification.\n4. Scores every brand (`0–100` Opportunity Score) and routes **Hot Gaps (score >= 70)** to Slack + Google Sheets.\n\n**Setup (2 minutes):**\n- Add your free Apify or API.market key in the HTTP Request credentials (or use the free ApexFetch Edge endpoints for testing).\n- Connect your Google Sheets & Slack credentials on the rightmost nodes.",
+        "height": 340,
+        "width": 520,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Sticky Note - Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-280, -320]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 1: Trigger & Target Config\nEdit `searchQuery`, `country` (`DE`, `FR`, `GB`, `US`), and `minDaysRunning` inside the **Set Target Criteria** node to match your agency ICP.",
+        "height": 140,
+        "width": 380,
+        "color": 5
+      },
+      "id": "sticky-stage1",
+      "name": "Sticky Note - Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-280, 50]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 2: Parallel 3-Way Cross-Verification\nEvery deduplicated advertiser domain runs through **Google Ads Transparency**, **AEO/Klaviyo Storefront Audit**, and **DNS MX Email Enrichment** in parallel (`onError: continueRegularOutput` so one slow site never breaks the batch).",
+        "height": 150,
+        "width": 460,
+        "color": 6
+      },
+      "id": "sticky-stage2",
+      "name": "Sticky Note - Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [620, -260]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 3: ICP Opportunity Scoring & Routing\n- **Hot Gap (Score >= 70 & MX Valid):** Sent immediately to Slack `#outbound-leads` AND logged to Google Sheets `Hot_Prospects`.\n- **Warm Monitor (Score < 70):** Logged to Google Sheets `Watchlist` for weekly delta tracking.",
+        "height": 160,
+        "width": 440,
+        "color": 3
+      },
+      "id": "sticky-stage3",
+      "name": "Sticky Note - Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1320, -260]
+    },
+    {
+      "parameters": {
+        "content": "### Error Guard\nAny uncaught API timeout or credential failure triggers a clean alert rather than silently dropping leads.",
+        "height": 120,
+        "width": 320,
+        "color": 7
+      },
+      "id": "sticky-error",
+      "name": "Sticky Note - Error Guard",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-280, 460]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Weekly Monday 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-240, 220]
+    },
+    {
+      "parameters": {},
+      "id": "node-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-240, 360]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "searchQuery", "value": "skincare", "type": "string" },
+            { "id": "a2", "name": "country", "value": "DE", "type": "string" },
+            { "id": "a3", "name": "minDaysRunning", "value": 30, "type": "number" },
+            { "id": "a4", "name": "maxAds", "value": 25, "type": "number" }
+          ]
+        }
+      },
+      "id": "node-config",
+      "name": "Set Target Criteria",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [0, 280]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://prod.api.market/api/v1/apexfetch/meta-ad-library-winning-ads/search?query={{ encodeURIComponent($json.searchQuery) }}&country={{ $json.country }}&maxAds={{ $json.maxAds }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "timeout": 25000 }
+      },
+      "id": "node-meta-ads",
+      "name": "Fetch Active Meta Ads (EU DSA)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 280],
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "const minDays = Number($('Set Target Criteria').first().json.minDaysRunning || 30);\nconst country = String($('Set Target Criteria').first().json.country || 'DE');\nconst raw = $input.first().json;\nconst ads = Array.isArray(raw.ads) ? raw.ads : (Array.isArray(raw.data) ? raw.data : []);\nconst skipHosts = new Set(['facebook.com', 'instagram.com', 'youtube.com', 'tiktok.com', 'amazon.de', 'amazon.com', 'linktr.ee']);\nconst byDomain = new Map();\nfor (const ad of ads) {\n  const rawDom = String(ad.landingDomain || '').toLowerCase().replace(/^www\\./, '').trim();\n  if (!rawDom || !rawDom.includes('.') || skipHosts.has(rawDom)) continue;\n  const days = Math.round(Number(ad.daysRunning || 0));\n  if (days < minDays) continue;\n  const euReach = Number((ad.euDsaTransparency && ad.euDsaTransparency.euTotalReach) || ad.euTotalReach || 0);\n  const existing = byDomain.get(rawDom);\n  if (!existing || euReach > existing.euReach || days > existing.metaDaysRunning) {\n    byDomain.set(rawDom, { brand: ad.pageName || rawDom, domain: rawDom, country, metaDaysRunning: days, euReach, metaAdId: String(ad.adArchiveId || ''), metaProofUrl: ad.adArchiveId ? `https://www.facebook.com/ads/library/?id=${ad.adArchiveId}` : `https://www.facebook.com/ads/library/?country=${country}&q=${encodeURIComponent(rawDom)}` });\n  }\n}\nreturn Array.from(byDomain.values()).slice(0, 25).map(item => ({ json: item }));"
+      },
+      "id": "node-dedup-filter",
+      "name": "Filter Proven Spenders & Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 280]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://prod.api.market/api/v1/apexfetch/google-ads-transparency-intel/?query={{ encodeURIComponent($json.domain) }}&region={{ $json.country }}&maxAds=10",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "timeout": 20000 }
+      },
+      "id": "node-google-ads",
+      "name": "Branch A: Google Ads Transparency Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 80],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://mcp.apexfetch.cv/api/aeo-audit?domain={{ encodeURIComponent($json.domain) }}",
+        "options": { "timeout": 15000 }
+      },
+      "id": "node-aeo-audit",
+      "name": "Branch B: Live AEO & Klaviyo Gap Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 280],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://prod.api.market/api/v1/apexfetch/b2b-website-email-mx-enricher/enrich?domain={{ encodeURIComponent($json.domain) }}&maxPages=3",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "timeout": 20000 }
+      },
+      "id": "node-mx-enrich",
+      "name": "Branch C: Email & DNS MX/SPF/DMARC Enrich",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 480],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": { "mode": "combine", "combineBy": "combineByPosition", "numberInputs": 3 },
+      "id": "node-merge",
+      "name": "Merge 3 Parallel Signals",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [980, 280]
+    },
+    {
+      "parameters": {
+        "jsCode": "const baseItems = $('Filter Proven Spenders & Deduplicate').all();\nconst gItems = $('Branch A: Google Ads Transparency Check').all();\nconst aItems = $('Branch B: Live AEO & Klaviyo Gap Audit').all();\nconst mItems = $('Branch C: Email & DNS MX/SPF/DMARC Enrich').all();\nconst out = [];\nfor (let i = 0; i < baseItems.length; i++) {\n  const b = baseItems[i].json;\n  const g = (gItems[i] && gItems[i].json) || {};\n  const a = ((aItems[i] && aItems[i].json && aItems[i].json.data) || {});\n  const m = ((mItems[i] && mItems[i].json && mItems[i].json.data) || mItems[i]?.json || {});\n  const gAdsCount = Array.isArray(g.ads) ? g.ads.length : (Array.isArray(g.data) ? g.data.length : 0);\n  const isShopify = Boolean(a.ecommercePlatform === 'Shopify' || m.isShopify);\n  const missingKlaviyo = Boolean(a.missingKlaviyoOnShopify || (isShopify && a.hasKlaviyo === false));\n  const missingLlms = a.hasLlmsTxt === false;\n  const emails = Array.isArray(m.emails) ? m.emails : [];\n  const mxValid = Boolean(m.mxValid || (a.emailProvider && a.emailProvider !== 'None'));\n  let score = 20;\n  const gaps = [];\n  if (b.metaDaysRunning >= 90) { score += 15; gaps.push(`${b.metaDaysRunning}d active Meta spend`); }\n  if (b.euReach >= 50000) { score += 15; gaps.push(`${b.euReach.toLocaleString()} EU reach`); }\n  if (gAdsCount === 0) { score += 25; gaps.push('0 active Google Ads'); }\n  if (missingKlaviyo) { score += 15; gaps.push('Shopify missing Klaviyo'); }\n  if (missingLlms) { score += 10; gaps.push('Missing /llms.txt'); }\n  score = Math.min(100, score);\n  out.push({ json: { brand: b.brand, domain: b.domain, country: b.country, opportunityScore: score, tier: (score >= 70 && mxValid) ? 'HOT_GAP' : 'WARM_MONITOR', metaDaysRunning: b.metaDaysRunning, euReach: b.euReach, googleAdsCount: gAdsCount, ecommercePlatform: a.ecommercePlatform || (isShopify ? 'Shopify' : 'Other'), missingKlaviyo, missingLlmsTxt: missingLlms, mxValid, emailProvider: m.emailProvider || a.emailProvider || 'Unknown', contactEmail: emails[0] || '', pitchSummary: gaps.join(' | '), metaProofUrl: b.metaProofUrl } });\n}\nreturn out;"
+      },
+      "id": "node-scorer",
+      "name": "Score ICP Opportunity & Pitch Angles",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 280]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [{ "id": "c-hot", "leftValue": "={{ $json.tier }}", "rightValue": "HOT_GAP", "operator": { "type": "string", "operation": "equals" } }],
+          "combinator": "and"
+        }
+      },
+      "id": "node-route",
+      "name": "Route: Hot Gap (Score >= 70 & MX Valid)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1440, 280]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "YOUR_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Hot_Prospects", "mode": "name" },
+        "columns": { "mappingMode": "autoMapInputData", "matchingColumns": ["domain"] }
+      },
+      "id": "node-sheets-hot",
+      "name": "Upsert Hot Prospects (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1700, 140]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "C0000000000", "mode": "id" },
+        "text": "=*Hot Agency Prospect ({{ $json.opportunityScore }}/100):* {{ $json.brand }} (`{{ $json.domain }}`)\n• Signals: {{ $json.pitchSummary }}\n• Contact: `{{ $json.contactEmail || 'Check site' }}` ({{ $json.emailProvider }})\n• Proof: {{ $json.metaProofUrl }}"
+      },
+      "id": "node-slack-hot",
+      "name": "Notify Outbound Team (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1940, 140]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "value": "YOUR_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Watchlist", "mode": "name" },
+        "columns": { "mappingMode": "autoMapInputData", "matchingColumns": ["domain"] }
+      },
+      "id": "node-sheets-warm",
+      "name": "Log Warm Watchlist (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1700, 400]
+    },
+    {
+      "parameters": {},
+      "id": "node-error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [-240, 620]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": { "__rl": true, "value": "C0000000000", "mode": "id" },
+        "text": "=:warning: ApexFetch Pipeline Error in node *{{ $json.execution.lastNodeExecuted }}*: {{ $json.execution.error.message }}"
+      },
+      "id": "node-error-slack",
+      "name": "Alert Workflow Failure (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [0, 620]
+    }
+  ],
+  "connections": {
+    "Weekly Monday 8AM Trigger": { "main": [[{ "node": "Set Target Criteria", "type": "main", "index": 0 }]] },
+    "Manual Test Trigger": { "main": [[{ "node": "Set Target Criteria", "type": "main", "index": 0 }]] },
+    "Set Target Criteria": { "main": [[{ "node": "Fetch Active Meta Ads (EU DSA)", "type": "main", "index": 0 }]] },
+    "Fetch Active Meta Ads (EU DSA)": { "main": [[{ "node": "Filter Proven Spenders & Deduplicate", "type": "main", "index": 0 }]] },
+    "Filter Proven Spenders & Deduplicate": {
+      "main": [[
+        { "node": "Branch A: Google Ads Transparency Check", "type": "main", "index": 0 },
+        { "node": "Branch B: Live AEO & Klaviyo Gap Audit", "type": "main", "index": 0 },
+        { "node": "Branch C: Email & DNS MX/SPF/DMARC Enrich", "type": "main", "index": 0 }
+      ]]
+    },
+    "Branch A: Google Ads Transparency Check": { "main": [[{ "node": "Merge 3 Parallel Signals", "type": "main", "index": 0 }]] },
+    "Branch B: Live AEO & Klaviyo Gap Audit": { "main": [[{ "node": "Merge 3 Parallel Signals", "type": "main", "index": 1 }]] },
+    "Branch C: Email & DNS MX/SPF/DMARC Enrich": { "main": [[{ "node": "Merge 3 Parallel Signals", "type": "main", "index": 2 }]] },
+    "Merge 3 Parallel Signals": { "main": [[{ "node": "Score ICP Opportunity & Pitch Angles", "type": "main", "index": 0 }]] },
+    "Score ICP Opportunity & Pitch Angles": { "main": [[{ "node": "Route: Hot Gap (Score >= 70 & MX Valid)?", "type": "main", "index": 0 }]] },
+    "Route: Hot Gap (Score >= 70 & MX Valid)?": {
+      "main": [
+        [{ "node": "Upsert Hot Prospects (Google Sheets)", "type": "main", "index": 0 }],
+        [{ "node": "Log Warm Watchlist (Google Sheets)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Upsert Hot Prospects (Google Sheets)": { "main": [[{ "node": "Notify Outbound Team (Slack)", "type": "main", "index": 0 }]] },
+    "Error Trigger": { "main": [[{ "node": "Alert Workflow Failure (Slack)", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": false }
+}
