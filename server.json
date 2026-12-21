@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "cv.apexfetch/mcp",
+  "description": "Live Meta Ad Library, Google Ads Transparency, B2B DNS MX/Klaviyo/Shopify tech stack, /llms.txt AEO audit, and YouTube transcript tools.",
+  "version": "1.2.1",
+  "websiteUrl": "https://apexfetch.cv",
+  "repository": {
+    "url": "https://github.com/bryanphandhy/apexfetch-studio",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apexfetch.cv/mcp"
+    }
+  ]
+}
